@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Play Redline Rush free online · Killswitch Interactive</title>
+<meta name="description" content="Play Redline Rush free in your browser: an endless 3D motorcycle traffic racer with 20 bikes, wheelies, police chases and rush hour.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://killswitchinteractive.com/games/redline-rush/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play Redline Rush free online · Killswitch Interactive">
+<meta property="og:description" content="Play Redline Rush free in your browser: an endless 3D motorcycle traffic racer with 20 bikes, wheelies, police chases and rush hour.">
+<meta property="og:url" content="https://killswitchinteractive.com/games/redline-rush/">
+<meta property="og:image" content="https://killswitchinteractive.com/img/redline-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/icon-192.png">
+<link rel="preload" href="../../css/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body class="gamepage">
+<header class="top"><div class="wrap">
+<a class="brand" href="../../index.html" aria-label="Killswitch Interactive home"><img src="../../img/killswitch.png" alt="Killswitch Interactive" width="360" height="182"></a>
+<nav class="nav"><a href="../../index.html">Games</a><a href="../../index.html#about" class=hide-sm>About</a><a href="../../privacy.html">Privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="stage">
+<div class="frame" id="frame">
+<button class="cover" id="start" style="--img:url(../../img/load4.webp)" aria-label="Start Redline Rush">
+<span class="btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.87l12.5-7.5a1 1 0 0 0 0-1.74L8.5 3.63A1 1 0 0 0 7 4.5z"/></svg> Play Redline Rush</span>
+<small>Loads about 12 MB the first time</small>
+</button>
+</div>
+<div class="info">
+<span class="kicker">Free · Plays in your browser</span>
+<h1>Redline Rush</h1>
+<p>Twist the throttle and split the traffic. Thread your bike between cars, chain close calls into combos, dodge lane-changers and outrun police chases on an endless road through the city, desert, canyon and snowy mountains.</p>
+<div class="tools">
+<button class="btn ghost" id="fs" type="button">Full screen</button>
+<a class="btn ghost" href="play/index.html">Open game page only</a>
+</div>
+<dl class="keys">
+<dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Steer (or A / D)</dd>
+<dt><kbd>↑</kbd></dt><dd>Hold for a wheelie (or W)</dd>
+<dt><kbd>↓</kbd></dt><dd>Brake (or S)</dd>
+<dt><kbd>Space</kbd></dt><dd>Horn</dd>
+<dt><kbd>P</kbd></dt><dd>Pause</dd>
+<dt><kbd>Touch</kbd></dt><dd>Drag to steer, hold still for a wheelie, or switch to tilt steering in Settings</dd>
+</dl>
+<p class="note">Your coins, bikes and best score are saved in this browser only. Works best in Chrome, Edge, Safari or Firefox with hardware acceleration on.</p>
+</div>
+</div>
+</div></main>
+<script>
+(function(){
+  var frame=document.getElementById('frame'),start=document.getElementById('start');
+  var phone=matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<700;
+  function load(){
+    if(frame.querySelector('iframe'))return;
+    var f=document.createElement('iframe');
+    f.src='play/index.html';f.title='Redline Rush';
+    f.allow='fullscreen; autoplay; accelerometer; gyroscope; gamepad';
+    frame.appendChild(f);start.remove();setTimeout(function(){try{f.focus();}catch(e){}},300);
+  }
+  start.addEventListener('click',function(){ if(phone){location.href='play/index.html';}else load(); });
+  document.getElementById('fs').addEventListener('click',function(){
+    if(phone){location.href='play/index.html';return;}
+    load();var el=frame;(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);
+  });
+})();
+</script>
+<footer><div class="wrap">
+<span>© 2026 Killswitch Interactive · killswitchinteractive.com</span>
+<nav><a href="../../index.html">Games</a><a href="../../privacy.html">Privacy policy</a><a href="../../delete-data.html">Delete your data</a><a href="https://www.instagram.com/killswitchinteractive/" target="_blank" rel="noopener">Instagram</a></nav>
+</div></footer>
+</body>
+</html>
