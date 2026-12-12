@@ -6,6 +6,7 @@ No build step, no server code.
 ```
 index.html                     Home: featured Redline Rush + coming soon boxes
 privacy.html                   Privacy policy (website + Android app)
+terms.html                     Terms of Service (Play Console URL)
 delete-data.html               Data deletion page (paste this URL into Play Console → Data safety)
 games/redline-rush/index.html  Game page (game in a 9:16 frame, controls, full screen)
 games/redline-rush/play/       The game itself (v2.10.4, three.js 0.160.0 bundled)
