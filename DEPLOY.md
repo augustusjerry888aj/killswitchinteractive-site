@@ -9,8 +9,9 @@ privacy.html                   Privacy policy (website + Android app)
 terms.html                     Terms of Service (Play Console URL)
 delete-data.html               Data deletion page (paste this URL into Play Console → Data safety)
 games/redline-rush/index.html  Game page (game in a 9:16 frame, controls, full screen)
-games/redline-rush/play/       The game itself (v2.10.4, three.js 0.160.0 bundled)
+games/redline-rush/play/       The game itself (v3.12.1, three.js 0.160.0 bundled)
 css/ img/                      Styles, fonts, images
+app-ads.txt                    Tells ad networks which AdMob account may sell ads for the app
 404.html robots.txt sitemap.xml CNAME
 ```
 
@@ -32,15 +33,16 @@ The game uses JavaScript modules, so double-clicking `index.html` won't load it.
 this folder instead, for example `npx http-server` or `python3 -m http.server`, then open http://localhost:8080 (or :8000).
 
 ## Updating the game
-Replace the files in `games/redline-rush/play/` with the new `app/src/main/assets/` contents, keep
-`vendor/three/build/three.module.js`, and keep the line in `play/index.html`:
-`const PRIVACY_URL = '../../../privacy.html';`
+Replace the files in `games/redline-rush/play/` with the new `app/src/main/assets/` contents. Then make these changes
+in `play/index.html`, because the browser has no real ads or payments:
+- no full-screen ad between rides (`interHas` is false without the Android ad bridge)
+- tapping a coin pack says that packs are sold in the Android app, and adds no coins
+- the "watch an ad" screen is only a short wait, and says that there are no ads
 
 ## Adding a real game later
 Replace one of the "Coming soon" `<article class="card soon">` blocks in `index.html` with an
 `<a class="card">` block like the Redline Rush one.
 
 ## Notes
-- In the browser the store's coin packs and rewarded ads are the game's built-in demos (they add coins
-  for free, no payment). The privacy policy says so.
-- The first visit downloads about 12 MB (mostly the rider models). Hosts above serve them gzip/brotli compressed and cached.
+- In the browser there are no payments and no ads. The privacy policy and terms say so.
+- The first visit downloads about 25 MB (mostly 3D models and textures). Hosts above serve them gzip/brotli compressed and cached.
