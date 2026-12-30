@@ -32,6 +32,13 @@ img{max-width:100%;display:block}
 .btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;font:800 17px/1 var(--body);text-transform:uppercase;letter-spacing:.06em}
 .btn.ghost:hover{background:var(--card)}
 .btn svg{width:20px;height:20px}
+.btn.store{background:#fff;color:#0a0a0c;box-shadow:0 8px 30px rgba(255,255,255,.12)}
+.btn.store:hover{background:#e9e9ee}
+.btn.store svg{width:24px;height:24px;color:var(--red)}
+.btn.store span{display:block;text-align:left}
+.btn.store small{display:block;font:800 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#55555f;margin-bottom:3px}
+.getapp{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:20px 0 0}
+.getapp p{flex:1 1 220px;margin:0;font-size:16px;color:var(--dim)}
 
 /* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -121,7 +128,7 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 
 /* footer */
 footer{border-top:1px solid var(--line);background:var(--bg2);margin-top:20px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:28px;padding-bottom:28px;color:var(--dim);font-size:16px}
-footer nav{display:flex;gap:18px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
 footer a{color:var(--dim);text-decoration:none}
 footer a:hover{color:#fff}
 
