@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://killswitchinteractive.com/</loc></url>
-<url><loc>https://killswitchinteractive.com/games/redline-rush/</loc></url>
-<url><loc>https://killswitchinteractive.com/games/chennai-taxi/</loc></url>
-<url><loc>https://killswitchinteractive.com/privacy.html</loc></url>
-<url><loc>https://killswitchinteractive.com/terms.html</loc></url>
-<url><loc>https://killswitchinteractive.com/delete-data.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>https://killswitchinteractive.com/</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://killswitchinteractive.com/img/redline-banner.jpg</image:loc></image:image></url>
+<url><loc>https://killswitchinteractive.com/games/redline-rush/</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://killswitchinteractive.com/img/shots/1.webp</image:loc></image:image><image:image><image:loc>https://killswitchinteractive.com/img/shots/2.webp</image:loc></image:image><image:image><image:loc>https://killswitchinteractive.com/img/shots/3.webp</image:loc></image:image><image:image><image:loc>https://killswitchinteractive.com/img/shots/4.webp</image:loc></image:image><image:image><image:loc>https://killswitchinteractive.com/img/shots/5.webp</image:loc></image:image><image:image><image:loc>https://killswitchinteractive.com/img/shots/6.webp</image:loc></image:image></url>
+<url><loc>https://killswitchinteractive.com/games/chennai-taxi/</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://killswitchinteractive.com/img/chennai/banner.jpg</image:loc></image:image><image:image><image:loc>https://killswitchinteractive.com/img/chennai/1.webp</image:loc></image:image><image:image><image:loc>https://killswitchinteractive.com/img/chennai/2.webp</image:loc></image:image><image:image><image:loc>https://killswitchinteractive.com/img/chennai/3.webp</image:loc></image:image><image:image><image:loc>https://killswitchinteractive.com/img/chennai/4.webp</image:loc></image:image><image:image><image:loc>https://killswitchinteractive.com/img/chennai/5.webp</image:loc></image:image><image:image><image:loc>https://killswitchinteractive.com/img/chennai/6.webp</image:loc></image:image></url>
+<url><loc>https://killswitchinteractive.com/press/</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://killswitchinteractive.com/privacy.html</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://killswitchinteractive.com/terms.html</loc><lastmod>2027-01-01</lastmod></url>
+<url><loc>https://killswitchinteractive.com/delete-data.html</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

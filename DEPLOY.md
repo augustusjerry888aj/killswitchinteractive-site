@@ -12,6 +12,8 @@ games/redline-rush/index.html  Game page (game in a 9:16 frame, controls, full s
 games/redline-rush/play/       The game itself (v3.13.0, three.js 0.160.0 bundled)
 games/chennai-taxi/index.html  Chennai Taxi page (game in a 16:9 frame, keys, pictures)
 games/chennai-taxi/play/       The game itself (0.7.5, Godot web build, gzip pieces under 25 MB)
+press/index.html               Press kit (facts, pictures, contact)
+get/index.html                 Link for the Instagram bio: jumps to Google Play (kept out of search)
 css/ img/                      Styles, fonts, images
 app-ads.txt                    Tells ad networks which AdMob account may sell ads for the app
 404.html robots.txt sitemap.xml CNAME
@@ -39,6 +41,7 @@ Replace the files in `games/redline-rush/play/` with the new `app/src/main/asset
 in `play/index.html`, because the browser has no real ads or payments:
 - no full-screen ad between rides (`interHas` is false without the Android ad bridge)
 - tapping a coin pack says that packs are sold in the Android app, and adds no coins
+- keep `<link rel="canonical" href="https://killswitchinteractive.com/games/redline-rush/">` under the `<title>`, so search engines rank the game page and not this bare copy
 - the "watch an ad" screen is only a short wait, and says that there are no ads
 
 ## Adding a real game later

@@ -167,3 +167,21 @@ footer a:hover{color:#fff}
 /* landscape game */
 .frame.wide{scroll-margin-top:74px;height:auto;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 90px);margin:0 auto}
 .frame.wide:fullscreen{max-height:none;border-radius:0;border:0}
+
+/* text sections under the game, FAQ, press kit */
+.more{padding:56px 0 0}
+.copy{max-width:44em}
+.copy p,.faq p{color:#cfcfd6;margin:0 0 14px}
+.copy a,.faq a,.press .lead a,.facts-list a{color:#ff6a5f}
+.copy+.shots,.facts-list+.shots{margin-top:24px}
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:16px 0;font:400 21px/1.2 var(--display)}
+.faq summary:hover{color:#ff6a5f}
+.press{padding-top:56px;padding-bottom:64px}
+.press h1{font:400 clamp(40px,6vw,60px)/1 var(--display);margin:0 0 14px}
+.press h2{font:400 34px/1 var(--display);margin:0 0 14px}
+.press .lead{color:#cfcfd6;font-size:21px;max-width:36em;margin:0}
+.facts-list{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin:18px 0 0;padding:18px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);max-width:760px}
+.facts-list dt{color:var(--dim)}
+.facts-list dd{margin:0;color:#e6e6ea}
