@@ -158,3 +158,8 @@ footer a:hover{color:#fff}
   .frame{border-radius:12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* landscape screenshots */
+.shots.wide{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.shots.wide{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.shots.wide{grid-template-columns:1fr}}
