@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chennai Taxi · Open-world taxi game · Killswitch Interactive</title>
-<meta name="description" content="Drive a taxi through an open-world Chennai: pick up passengers, follow the signals, earn fares and see the city from Marina to Kathipara. Coming to Android.">
+<title>Play Chennai Taxi free online · Open-world taxi game · Killswitch Interactive</title>
+<meta name="description" content="Drive a taxi through an open-world Chennai: pick up passengers, follow the signals, earn fares and see the city from Marina to Kathipara. Play free in your browser.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://killswitchinteractive.com/games/chennai-taxi/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chennai Taxi · Open-world taxi game · Killswitch Interactive">
-<meta property="og:description" content="Drive a taxi through an open-world Chennai: pick up passengers, follow the signals, earn fares and see the city from Marina to Kathipara. Coming to Android.">
+<meta property="og:description" content="Drive a taxi through an open-world Chennai: pick up passengers, follow the signals, earn fares and see the city from Marina to Kathipara. Play free in your browser.">
 <meta property="og:url" content="https://killswitchinteractive.com/games/chennai-taxi/">
 <meta property="og:image" content="https://killswitchinteractive.com/img/chennai/banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,16 +26,39 @@
 <main>
 <section class="hero"><div class="wrap">
 <div>
-<span class="kicker">Coming to Google Play · Free to play</span>
+<span class="kicker">Free in your browser · Coming to Google Play</span>
 <h1>Chennai<br><span>Taxi</span></h1>
 <p class="lead">Vanakkam! Take the wheel of your own taxi in an open-world Chennai. Pick up passengers, chat on the way, keep to the signals and earn enough to unlock your next car.</p>
 <div class="cta">
-<a class="btn" href="https://www.instagram.com/killswitchinteractive/" target="_blank" rel="noopener">Follow for the release</a>
+<a class="btn" id="go" href="play/index.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.87l12.5-7.5a1 1 0 0 0 0-1.74L8.5 3.63A1 1 0 0 0 7 4.5z"/></svg> Play now</a>
 <a class="btn ghost" href="#shots">See the city</a>
 </div>
 <ul class="facts"><li>4 taxis</li><li>12 missions</li><li>Day, night and rain</li><li>English, தமிழ், हिन्दी</li></ul>
 </div>
 <img src="../../img/chennai/banner.jpg" alt="A red taxi on the beach in front of the Light House" width="1280" height="720" fetchpriority="high" style="height:auto;border-radius:22px;border:1px solid var(--line)">
+</div></section>
+<section class="block" id="play" style="padding-bottom:0"><div class="wrap">
+<div class="frame wide" id="frame">
+<button class="cover" id="start" style="--img:url(../../img/chennai/3.webp)" aria-label="Start Chennai Taxi">
+<span class="btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.87l12.5-7.5a1 1 0 0 0 0-1.74L8.5 3.63A1 1 0 0 0 7 4.5z"/></svg> Play Chennai Taxi</span>
+<small>Loads about 92 MB the first time, best over Wi-Fi</small>
+</button>
+</div>
+<div class="tools">
+<button class="btn ghost" id="fs" type="button">Full screen</button>
+<a class="btn ghost" href="play/index.html">Open game page only</a>
+</div>
+<dl class="keys">
+<dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Drive and steer (or the arrow keys)</dd>
+<dt><kbd>Space</kbd></dt><dd>Handbrake</dd>
+<dt><kbd>R</kbd></dt><dd>Reverse</dd>
+<dt><kbd>C</kbd></dt><dd>Change camera</dd>
+<dt><kbd>Z</kbd><kbd>X</kbd></dt><dd>Indicators</dd>
+<dt><kbd>H</kbd></dt><dd>Horn</dd>
+<dt><kbd>M</kbd></dt><dd>Map</dd>
+<dt><kbd>Touch</kbd></dt><dd>On a phone, turn it sideways and use the controls on the screen</dd>
+</dl>
+<p class="note">Your progress is saved in this browser only. This is a big 3D game: it needs a recent phone or computer, and a current Chrome, Edge, Firefox or Safari with hardware acceleration on.</p>
 </div></section>
 <section class="block" id="shots"><div class="wrap">
 <div class="head"><div><span class="kicker">Chennai Taxi</span><h2>See the city</h2></div></div>
@@ -61,6 +84,25 @@
 <p class="note">Chennai Taxi is a work of fiction. Places are redrawn and distances are shortened for the game.</p>
 </div></section>
 </main>
+<script>
+(function(){
+  var frame=document.getElementById('frame'),start=document.getElementById('start');
+  var phone=matchMedia('(pointer: coarse)').matches;
+  function load(){
+    if(frame.querySelector('iframe'))return;
+    var f=document.createElement('iframe');
+    f.src='play/index.html';f.title='Chennai Taxi';f.allow='fullscreen; autoplay; accelerometer; gyroscope; gamepad';
+    frame.appendChild(f);start.remove();setTimeout(function(){try{f.focus();}catch(e){}},300);
+  }
+  function play(){ if(phone){location.href='play/index.html';}else load(); }
+  start.addEventListener('click',play);
+  document.getElementById('go').addEventListener('click',function(e){ if(phone)return; e.preventDefault();load();frame.scrollIntoView({block:'start'}); });
+  document.getElementById('fs').addEventListener('click',function(){
+    if(phone){location.href='play/index.html';return;}
+    load();(frame.requestFullscreen||frame.webkitRequestFullscreen||function(){}).call(frame);
+  });
+})();
+</script>
 <footer><div class="wrap">
 <span>© 2026 Killswitch Interactive · killswitchinteractive.com</span>
 <nav><a href="../../index.html">Games</a><a href="../../privacy.html">Privacy policy</a><a href="../../terms.html">Terms</a><a href="../../delete-data.html">Delete your data</a><a href="https://www.instagram.com/killswitchinteractive/" target="_blank" rel="noopener">Instagram</a></nav>

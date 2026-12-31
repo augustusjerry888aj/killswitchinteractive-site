@@ -163,3 +163,7 @@ footer a:hover{color:#fff}
 .shots.wide{grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){.shots.wide{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.shots.wide{grid-template-columns:1fr}}
+
+/* landscape game */
+.frame.wide{scroll-margin-top:74px;height:auto;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 90px);margin:0 auto}
+.frame.wide:fullscreen{max-height:none;border-radius:0;border:0}

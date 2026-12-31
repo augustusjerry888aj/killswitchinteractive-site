@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chennai Taxi · Killswitch Interactive</title>
+<meta name="description" content="Play Chennai Taxi free in your browser: an open-world taxi driving game set in Chennai.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../../../img/favicon.png">
+<style>@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(../../../css/barlow-condensed-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(../../../css/barlow-condensed-latin-800-normal.woff2) format("woff2")}</style>
+<style>
+/* One poster in the game's own sunset, one start button, then the game takes the whole page. */
+:root{color-scheme:dark;--ink:#0c1033;--night:#161c49;--teal:#1fd1b8;--sun:#ffb938;--txt:#fff6e8;--dim:#b9bfe6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--txt);font:500 17px/1.45 "Barlow Condensed",system-ui,sans-serif;overflow:hidden}
+#canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none;visibility:hidden}
+button{font:700 24px/1 "Barlow Condensed",system-ui,sans-serif;border:0;border-radius:20px;min-height:64px;padding:0 34px;cursor:pointer;background:var(--teal);color:var(--ink)}
+button[disabled]{background:#2a3277;color:var(--dim);cursor:default}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">This browser cannot draw the game.</canvas>
+<style>
+#poster{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;background:var(--ink)}
+#art{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:0;transform:scale(1.04);transition:opacity 1.2s,transform 7s linear}
+#art img.on{opacity:1;transform:scale(1.1)}
+#art::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c1033a8,#0c103300 30%,#0c103300 52%,#0c1033f5)}
+#tip{position:relative;margin:0;padding:0 34px 14px;font-size:20px;min-height:44px;text-wrap:balance}
+#tip b{color:var(--sun);margin-right:10px}
+#top{position:relative;padding:26px 34px 0;flex:1}
+#top img{width:min(330px,60vw);display:block}
+#low{position:relative;padding:0 34px 26px;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:18px 40px;align-items:end}
+#go{min-width:270px}
+#note{margin:12px 0 0;color:var(--dim);font-size:15px;max-width:34ch}
+#keys{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;list-style:none;font-size:15px;color:var(--dim)}
+kbd{font:700 14px/1 "Barlow Condensed",system-ui,sans-serif;color:var(--txt);background:#2a3277;border-radius:7px;padding:6px 8px;margin-right:6px;display:inline-block}
+@media (max-width:640px){#low{grid-template-columns:minmax(0,1fr);padding:0 18px 18px}#top{padding:18px 18px 0}#tip{padding:0 18px 12px}}
+@media (max-height:480px){#keys{display:none}#top{padding-top:12px}#top img{width:220px}}
+</style>
+<main id="poster">
+<div id="art"><img src="load-marina.webp" alt="" class="on"><img src="load-central.webp" alt=""><img src="load-kathipara.webp" alt=""><img src="load-rain.webp" alt=""></div>
+<div id="top"><img src="logo.png" alt="Chennai Taxi"></div>
+<p id="tip"><b>Tip</b><span></span></p>
+<div id="low">
+<div><button id="go" disabled>Loading 0%</button><p id="note">About 92 MB on the first visit, best over Wi-Fi. Headphones make it better.</p></div>
+<ul id="keys"></ul>
+</div>
+</main>
+<script src="engine.js"></script>
+<script>
+{
+const F = {"pck": {"parts": [["pck-0.bin", 24000000], ["pck-1.bin", 24000000], ["pck-2.bin", 24000000], ["pck-3.bin", 9927070]]}, "wasm": {"parts": [["wasm-0.bin", 10084297]]}};
+const K = [['W A S D','drive and steer'],['Space','handbrake'],['R','reverse'],['C','camera'],['Drag','look around'],['B','ride request'],['T, 1 2 3','reply to passenger'],['M','map'],['N','live map'],['Z X','indicators'],['H','horn'],['L','lights'],['Esc','pause']];
+const $ = i => document.getElementById(i), go = $('go'), note = $('note');
+$('keys').innerHTML = K.map(k => `<li><kbd>${k[0]}</kbd>${k[1]}</li>`).join('');
+if (matchMedia('(pointer:coarse)').matches) { $('keys').innerHTML = '<li>Touch controls are on the screen. Turn the phone sideways.</li>'; }
+const T = ['Use indicators before turning to avoid accidents.','Use your horn to alert vehicles ahead.','Customer conversations can earn you additional fare.','Clean and comfortable rides earn extra rewards.','Visit the garage or service centre to repair your vehicle.','Save money to unlock new vehicles.','Avoid damaging public property to prevent fines.','Follow traffic rules to improve customer ratings.'];
+const A = [...document.querySelectorAll('#art img')], tipEl = document.querySelector('#tip span'); let n = 0; tipEl.textContent = T[0];
+const turn = setInterval(() => { n++; A.forEach((e, i) => e.classList.toggle('on', i === n % A.length)); tipEl.textContent = T[n % T.length]; }, 4500);
+const total = Object.values(F).flatMap(f => f.parts).reduce((a, p) => a + p[1], 0); let got = 0;
+const show = () => { go.textContent = `Loading ${Math.min(99, Math.floor(got / total * 100))}%`; };
+// the big files are gzip pieces: joined and unpacked while they arrive
+const real = window.fetch.bind(window);
+function open(f, type) {
+  const parts = F[f].parts.map(p => p[0]);
+  const src = new ReadableStream({
+    async start(c) {
+      try {
+        for (const p of parts) {
+          const r = await real(p + "?v=075"); if (!r.ok) throw new Error(`${p}: ${r.status}`);
+          const rd = r.body.getReader();
+          for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; show(); c.enqueue(value); }
+        }
+        c.close();
+      } catch (e) { c.error(e); }
+    }
+  });
+  return new Response(src.pipeThrough(new DecompressionStream('gzip')), { headers: { 'content-type': type } });
+}
+window.fetch = (u, o) => String(u).endsWith('index.wasm') ? Promise.resolve(open('wasm', 'application/wasm')) : real(u, o);
+const fail = e => { console.error(e); go.textContent = 'Could not load'; note.textContent = 'Reload the page to try again. The game needs a recent browser with WebGL 2.'; };
+const engine = new Engine({ args: [], canvas: $('canvas'), canvasResizePolicy: 2, executable: 'index', mainPack: 'index.pck', focusCanvas: true, fileSizes: {}, gdextensionLibs: [], ensureCrossOriginIsolationHeaders: false, experimentalVK: false,
+  locateFile: undefined, onPrintError: (...a) => console.warn(...a) });
+(async () => {
+  const gl = document.createElement('canvas').getContext('webgl2'); if (!gl) throw new Error('no WebGL 2');
+  const pck = open('pck', 'application/octet-stream').arrayBuffer();
+  await Promise.all([engine.init('index'), pck.then(b => engine.preloadFile(b, 'index.pck'))]);
+  go.textContent = 'Start'; go.disabled = false; go.focus();
+  go.onclick = async () => {
+    if (matchMedia('(pointer:coarse)').matches) { try { await document.documentElement.requestFullscreen(); await screen.orientation.lock('landscape'); } catch (e) {} }
+    go.disabled = true; go.textContent = 'Starting';
+    $('canvas').style.visibility = 'visible';
+    try { await engine.start({ args: ['--main-pack', 'index.pck'].concat(window.GAME_ARGS || []), canvasResizePolicy: 2 }); clearInterval(turn); $('poster').remove(); $('canvas').focus(); } catch (e) { fail(e); }
+  };
+})().catch(fail);
+}
+</script>
+</body>
+</html>

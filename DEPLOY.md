@@ -10,7 +10,8 @@ terms.html                     Terms of Service (Play Console URL)
 delete-data.html               Data deletion page (paste this URL into Play Console → Data safety)
 games/redline-rush/index.html  Game page (game in a 9:16 frame, controls, full screen)
 games/redline-rush/play/       The game itself (v3.13.0, three.js 0.160.0 bundled)
-games/chennai-taxi/index.html  Chennai Taxi page (pictures and features, no browser version)
+games/chennai-taxi/index.html  Chennai Taxi page (game in a 16:9 frame, keys, pictures)
+games/chennai-taxi/play/       The game itself (0.7.5, Godot web build, gzip pieces under 25 MB)
 css/ img/                      Styles, fonts, images
 app-ads.txt                    Tells ad networks which AdMob account may sell ads for the app
 404.html robots.txt sitemap.xml CNAME
