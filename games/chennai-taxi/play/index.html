@@ -53,7 +53,7 @@ kbd{font:700 14px/1 "Barlow Condensed",system-ui,sans-serif;color:var(--txt);bac
 <script src="engine.js"></script>
 <script>
 {
-const F = {"pck": {"parts": [["pck-0.bin", 24000000], ["pck-1.bin", 24000000], ["pck-2.bin", 24000000], ["pck-3.bin", 10741338]]}, "wasm": {"parts": [["wasm-0.bin", 10084297]]}};
+const F = {"pck": {"parts": [["pck-0.bin", 24000000], ["pck-1.bin", 24000000], ["pck-2.bin", 24000000], ["pck-3.bin", 23083899]]}, "wasm": {"parts": [["wasm-0.bin", 10084297]]}};
 const K = [['W A S D','drive and steer'],['Space','handbrake'],['R','reverse'],['C','camera'],['Drag','look around'],['B','ride request'],['T, 1 2 3','reply to passenger'],['M','map'],['N','live map'],['Z X','indicators'],['H','horn'],['L','lights'],['Esc','pause']];
 const $ = i => document.getElementById(i), go = $('go'), note = $('note');
 $('keys').innerHTML = K.map(k => `<li><kbd>${k[0]}</kbd>${k[1]}</li>`).join('');
@@ -71,7 +71,7 @@ function open(f, type) {
     async start(c) {
       try {
         for (const p of parts) {
-          const r = await real(p + "?v=078"); if (!r.ok) throw new Error(`${p}: ${r.status}`);
+          const r = await real(p + "?v=0710"); if (!r.ok) throw new Error(`${p}: ${r.status}`);
           const rd = r.body.getReader();
           for (;;) { const { done, value } = await rd.read(); if (done) break; got += value.length; show(); c.enqueue(value); }
         }
