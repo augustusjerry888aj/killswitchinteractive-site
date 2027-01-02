@@ -11,7 +11,7 @@ delete-data.html               Data deletion page (paste this URL into Play Cons
 games/redline-rush/index.html  Game page (game in a 9:16 frame, controls, full screen)
 games/redline-rush/play/       The game itself (v3.13.0, three.js 0.160.0 bundled)
 games/chennai-taxi/index.html  Chennai Taxi page (game in a 16:9 frame, keys, pictures)
-games/chennai-taxi/play/       The game itself (0.7.5, Godot web build, gzip pieces under 25 MB)
+games/chennai-taxi/play/       The game itself (Godot web build, Zstandard pieces; made by tools/mksite.sh in the game project)
 press/index.html               Press kit (facts, pictures, contact)
 get/index.html                 Link for the Instagram bio: jumps to Google Play (kept out of search)
 css/ img/                      Styles, fonts, images
@@ -49,5 +49,5 @@ Replace one of the "Coming soon" `<article class="card soon">` blocks in `index.
 `<a class="card">` block like the Redline Rush one.
 
 ## Notes
-- In the browser there are no payments and no ads. The privacy policy and terms say so.
+- Inside the browser games there are no payments and no ads. The pages around them carry the Google AdSense code (`ca-pub-3793326634624559`, in the `<head>` of the home, game, press and legal pages; not in the bare `play/` pages, `get/` or 404). `ads.txt` names the same account.
 - The first visit downloads about 25 MB (mostly 3D models and textures). Hosts above serve them gzip/brotli compressed and cached.
